@@ -6,11 +6,48 @@
   <title>3630松丸の好きな曲</title>
   <style>
     :root {
+      color-scheme: light;
       font-family: "Avenir Next", Avenir, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
-      color: #252923;
-      background: #f2f0e9;
+      color: var(--text-color);
+      background: var(--page-background);
       font-synthesis: none;
       text-rendering: optimizeLegibility;
+      --text-color: #252923;
+      --page-background: #f2f0e9;
+      --section-background: #fbfaf6;
+      --section-border: #deddd3;
+      --muted-text: #74776d;
+      --card-background: #f5f3ec;
+      --card-border: #e1dfd5;
+      --card-hover-background: #fffdf7;
+      --card-hover-border: #b7a16d;
+      --card-number: #8a887d;
+      --card-arrow: #a26d37;
+      --section-kicker: #9c7440;
+      --focus-color: #d5aa55;
+      --theme-toggle-background: #29362f;
+      --theme-toggle-color: #f7f4e9;
+      --theme-toggle-border: #526357;
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --text-color: #f5f4f1;
+      --page-background: #10131d;
+      --section-background: #1a1e2b;
+      --section-border: rgb(255 255 255 / 9%);
+      --muted-text: #b4b5c2;
+      --card-background: #222737;
+      --card-border: rgb(255 255 255 / 10%);
+      --card-hover-background: #2b3042;
+      --card-hover-border: #9d9ade;
+      --card-number: #aeb0bd;
+      --card-arrow: #c1bdff;
+      --section-kicker: #d8b979;
+      --focus-color: #c1bdff;
+      --theme-toggle-background: #2b3042;
+      --theme-toggle-color: #f5f4f1;
+      --theme-toggle-border: #67658e;
     }
 
     * {
@@ -21,6 +58,7 @@
       min-height: 100vh;
       margin: 0;
       padding: 30px 20px 56px;
+      background: var(--page-background);
     }
 
     main {
@@ -31,9 +69,9 @@
     section {
       margin-top: 24px;
       padding: 30px;
-      border: 1px solid #deddd3;
+      border: 1px solid var(--section-border);
       border-radius: 18px;
-      background: #fbfaf6;
+      background: var(--section-background);
     }
 
     .hero {
@@ -65,6 +103,25 @@
 
     .hero-copy {
       max-width: 570px;
+    }
+
+    .page-toolbar {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 12px;
+    }
+
+    .theme-toggle {
+      min-height: 40px;
+      padding: 9px 15px;
+      border: 1px solid var(--theme-toggle-border);
+      border-radius: 999px;
+      color: var(--theme-toggle-color);
+      background: var(--theme-toggle-background);
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 650;
+      cursor: pointer;
     }
 
     .eyebrow,
@@ -107,7 +164,7 @@
 
     .section-description {
       margin-top: 8px;
-      color: #74776d;
+      color: var(--muted-text);
     }
 
     .page-links {
@@ -124,29 +181,28 @@
       flex-direction: column;
       justify-content: space-between;
       padding: 20px;
-      border: 1px solid #e1dfd5;
+      border: 1px solid var(--card-border);
       border-radius: 14px;
-      color: #252923;
-      background: #f5f3ec;
+      color: var(--text-color);
+      background: var(--card-background);
       text-decoration: none;
       transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
     }
 
     .page-card:hover {
       transform: translateY(-3px);
-      border-color: #b7a16d;
-      background: #fffdf7;
+      border-color: var(--card-hover-border);
+      background: var(--card-hover-background);
     }
 
     .page-card:focus-visible,
-    .button:focus-visible,
-    input:focus-visible {
-      outline: 3px solid #d5aa55;
+    .theme-toggle:focus-visible {
+      outline: 3px solid var(--focus-color);
       outline-offset: 3px;
     }
 
     .card-number {
-      color: #8a887d;
+      color: var(--card-number);
       font-size: 0.75rem;
       letter-spacing: 0.12em;
     }
@@ -160,7 +216,7 @@
       position: absolute;
       right: 18px;
       bottom: 18px;
-      color: #a26d37;
+      color: var(--card-arrow);
       font-size: 1.2rem;
     }
 
@@ -173,12 +229,12 @@
 
     .section-kicker {
       margin-bottom: 8px;
-      color: #9c7440;
+      color: var(--section-kicker);
     }
 
     .hint {
       margin-top: 16px;
-      color: #77796f;
+      color: var(--muted-text);
       font-size: 0.86rem;
     }
 
@@ -221,6 +277,9 @@
 </head>
 <body>
   <main>
+    <div class="page-toolbar">
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="ダークモードに切り替え">☾ ダークモード</button>
+    </div>
     <header class="hero">
       <div class="hero-copy">
         <p class="eyebrow">MUSIC JOURNAL · 3630 MATSUMARU</p>
@@ -253,10 +312,47 @@
           <span class="card-title">VOCALOID</span>
           <span class="card-arrow" aria-hidden="true">↗</span>
         </a>
+        <a class="page-card" href="inst/inst.html">
+          <span class="card-number">04 / GENRE</span>
+          <span class="card-title">インスト曲</span>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="page-card" href="yougaku/yougaku.html">
+          <span class="card-number">05 / GENRE</span>
+          <span class="card-title">洋楽</span>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="page-card" href="remix/remix.html">
+          <span class="card-number">06 / GENRE</span>
+          <span class="card-title">Remix</span>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </a>
       </nav>
       <p class="hint">新しい紹介ページを追加したら、この一覧にもリンクを追加してください。</p>
     </section>
 
   </main>
+  <script>
+    const themeToggle = document.querySelector("#theme-toggle");
+
+    function setTheme(theme) {
+      const isDark = theme === "dark";
+      document.documentElement.dataset.theme = isDark ? "dark" : "light";
+      themeToggle.setAttribute("aria-pressed", String(isDark));
+      themeToggle.setAttribute(
+        "aria-label",
+        isDark ? "ライトモードに切り替え" : "ダークモードに切り替え",
+      );
+      themeToggle.textContent = isDark ? "☀ ライトモード" : "☾ ダークモード";
+    }
+
+    setTheme(localStorage.getItem("music-site-theme") === "dark" ? "dark" : "light");
+
+    themeToggle.addEventListener("click", () => {
+      const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      setTheme(nextTheme);
+      localStorage.setItem("music-site-theme", nextTheme);
+    });
+  </script>
 </body>
 </html>

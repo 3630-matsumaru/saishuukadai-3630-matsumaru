@@ -253,6 +253,7 @@
       font-size: 0.8rem;
       font-weight: 750;
       letter-spacing: 0.08em;
+      object-fit: cover;
     }
 
     .song-info {
@@ -337,12 +338,12 @@
 
     <section class="player-card" aria-label="音楽プレイヤー">
       <div class="video-frame">
-        <iframe id="video-player" src="https://www.youtube-nocookie.com/embed/UBCnNaJ_fQ0" title="Here we are again - NTE イェルム" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        <iframe id="video-player" src="https://www.youtube-nocookie.com/embed/UBCnNaJ_fQ0" title="Here We Are Again - NTE10AM イェルム" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
       </div>
       <div class="player-content">
         <p class="now-playing-label">NOW SELECTED</p>
-        <h2 class="track-title" id="player-title">Here we are again</h2>
-        <p class="track-meta" id="player-meta">NTE · イェルム</p>
+        <h2 class="track-title" id="player-title">Here We Are Again</h2>
+        <p class="track-meta" id="player-meta">NTE10AM イェルム</p>
         <a class="youtube-link" id="youtube-link" href="https://youtu.be/UBCnNaJ_fQ0" target="_blank" rel="noopener noreferrer">YouTubeで開く ↗</a>
         <p class="player-status" id="player-status" role="status" aria-live="polite">曲が終わると、次の動画を再生します。</p>
       </div>
@@ -355,7 +356,7 @@
           <h2 id="song-list-title">曲一覧</h2>
         </div>
         <div class="list-heading-actions">
-          <span class="song-count">1 TRACK</span>
+          <span class="song-count">11 TRACKS</span>
           <button class="random-button" id="random-play" type="button">
             <span aria-hidden="true">⤨</span> ランダム再生
           </button>
@@ -366,8 +367,98 @@
           <span class="song-number">01</span>
           <img class="song-art" src="hereweareagein.jpg" alt="" loading="lazy">
           <span class="song-info">
-            <span class="song-name">Here we are again</span>
-            <span class="song-meta">NTE · イェルム</span>
+            <span class="song-name">Here We Are Again</span>
+            <span class="song-meta">NTE10AM イェルム</span>
+          </span>
+          <span class="song-action" aria-hidden="true">▶</span>
+        </button>
+        <button class="song-button" type="button" data-track="1">
+          <span class="song-number">02</span>
+          <img class="song-art" src="MysticLightQuest.avif" alt="" loading="lazy">
+          <span class="song-info">
+            <span class="song-name">Mystic Light Quest</span>
+            <span class="song-meta">塞壬唱片-MSR, KOTONOHOUSE, RANASOL · Machico(アークナイツ) ペペ</span>
+          </span>
+          <span class="song-action" aria-hidden="true">▶</span>
+        </button>
+        <button class="song-button" type="button" data-track="2">
+          <span class="song-number">03</span>
+          <img class="song-art" src="Redreaming Angel.jpg" alt="" loading="lazy">
+          <span class="song-info">
+            <span class="song-name">Redreaming Angel</span>
+            <span class="song-meta">San-Z(ゼンレスゾーンゼロ) 妄想エンジェル</span>
+          </span>
+          <span class="song-action" aria-hidden="true">▶</span>
+        </button>
+        <button class="song-button" type="button" data-track="3">
+          <span class="song-number">04</span>
+          <img class="song-art" src="無中に有を生ず.avif" alt="" loading="lazy">
+          <span class="song-info">
+            <span class="song-name">無中に有を生ず</span>
+            <span class="song-meta">HOYO-MiX(崩壊スターレイル) 星神★アッハ</span>
+          </span>
+          <span class="song-action" aria-hidden="true">▶</span>
+        </button>
+        <button class="song-button" type="button" data-track="4">
+          <span class="song-number">05</span>
+          <img class="song-art" src="guided by echoes.jpg" alt="" loading="lazy">
+          <span class="song-info">
+            <span class="song-name">Guided by echoes</span>
+            <span class="song-meta">Metal Scar Radio(アークナイツ：エンドフィード) オクギ</span>
+          </span>
+          <span class="song-action" aria-hidden="true">▶</span>
+        </button>
+        <button class="song-button" type="button" data-track="5">
+          <span class="song-number">06</span>
+          <img class="song-art" src="ルミネイション.jpg" alt="" loading="lazy">
+          <span class="song-info">
+            <span class="song-name">ルミネイション</span>
+            <span class="song-meta">Room97 feat.藍来いあ.</span>
+          </span>
+          <span class="song-action" aria-hidden="true">▶</span>
+        </button>
+        <button class="song-button" type="button" data-track="6">
+          <span class="song-number">07</span>
+          <img class="song-art" src="mirairo rider.jpg" alt="" loading="lazy">
+          <span class="song-info">
+            <span class="song-name">Mirairo rider</span>
+            <span class="song-meta">Metal Scar Radio(アークナイツ：エンドフィード) リーノ</span>
+          </span>
+          <span class="song-action" aria-hidden="true">▶</span>
+        </button>
+        <button class="song-button" type="button" data-track="7">
+          <span class="song-number">08</span>
+          <img class="song-art" src="the hour of floral rites.jpg" alt="" loading="lazy">
+          <span class="song-info">
+            <span class="song-name">The Hour of floral rites</span>
+            <span class="song-meta">Metal Scar Radio(アークナイツ：エンドフィード) スー</span>
+          </span>
+          <span class="song-action" aria-hidden="true">▶</span>
+        </button>
+        <button class="song-button" type="button" data-track="8">
+          <span class="song-number">09</span>
+          <img class="song-art" src="just the start.avif" alt="" loading="lazy">
+          <span class="song-info">
+            <span class="song-name">JUST THE START</span>
+            <span class="song-meta">Metal Scar Radio(アークナイツ：エンドフィード) ケーちゃん</span>
+          </span>
+          <span class="song-action" aria-hidden="true">▶</span>
+        </button>
+        <button class="song-button" type="button" data-track="9">
+          <span class="song-number">10</span>
+          <img class="song-art" src="そこにある光.avif" alt="" loading="lazy">
+          <span class="song-info">
+            <span class="song-name">そこにある、光。</span>
+            <span class="song-meta">25時、ナイトコードで。(プロセカ)</span>
+          </span>
+          <span class="song-action" aria-hidden="true">▶</span>
+        </button>
+        <button class="song-button" type="button" data-track="10">
+          <span class="song-number">11</span>
+          <img class="song-art" src="daisy crown.avif" alt="" loading="lazy">
+          <span class="song-info">
+            <span class="song-name">Daisy Crown</span>
+            <span class="song-meta">Empty Old City</span>
           </span>
           <span class="song-action" aria-hidden="true">▶</span>
         </button>
@@ -377,7 +468,17 @@
 
   <script>
     const tracks = [
-      { title: "Here we are again", meta: "NTE · イェルム", videoId: "UBCnNaJ_fQ0" },
+      { title: "Here We Are Again", meta: "NTE10AM イェルム", videoId: "UBCnNaJ_fQ0" },
+      { title: "Mystic Light Quest", meta: "塞壬唱片-MSR, KOTONOHOUSE, RANASOL · Machico(アークナイツ) ペペ", videoId: "iu8MAtV6Qz4" },
+      { title: "Redreaming Angel", meta: "San-Z(ゼンレスゾーンゼロ) 妄想エンジェル", videoId: "fKWmHoFMVyc" },
+      { title: "無中に有を生ず", meta: "HOYO-MiX(崩壊スターレイル) 星神★アッハ", videoId: "4k2sdH_Ny5E" },
+      { title: "Guided by echoes", meta: "Metal Scar Radio(アークナイツ：エンドフィード) オクギ", videoId: "HX62TCeJIRc" },
+      { title: "ルミネイション", meta: "Room97 feat.藍来いあ.", videoId: "nWty8cGxjgw" },
+      { title: "Mirairo rider", meta: "Metal Scar Radio(アークナイツ：エンドフィード) リーノ", videoId: "IEBEZIt1Erc" },
+      { title: "The Hour of floral rites", meta: "Metal Scar Radio(アークナイツ：エンドフィード) スー", videoId: "_FlB7y79JYo" },
+      { title: "JUST THE START", meta: "Metal Scar Radio(アークナイツ：エンドフィード) ケーちゃん", videoId: "kuAB3mZfU-0" },
+      { title: "そこにある、光。", meta: "25時、ナイトコードで。(プロセカ)", videoId: "WkGgD_RF5V8" },
+      { title: "Daisy Crown", meta: "Empty Old City", videoId: "yHCWtVMqoig" },
     ];
 
     const player = document.querySelector("#video-player");
@@ -411,7 +512,8 @@
       });
       playerTitle.textContent = track.title;
       playerMeta.textContent = track.meta;
-      player.title = `${track.title} - ${track.meta}`;
+      playerMeta.hidden = !track.meta;
+      player.title = track.meta ? `${track.title} - ${track.meta}` : track.title;
       youtubeLink.href = `https://youtu.be/${track.videoId}`;
 
       if (youtubeReady) {
