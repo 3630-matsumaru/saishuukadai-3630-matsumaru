@@ -174,6 +174,31 @@
       line-height: 1.6;
     }
 
+    .lyrics-panel {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid rgb(255 255 255 / 9%);
+    }
+
+    .lyrics-panel summary {
+      color: #e6e3ff;
+      font-weight: 650;
+      cursor: pointer;
+    }
+
+    .lyrics-panel summary:focus-visible {
+      outline: 3px solid #c1bdff;
+      outline-offset: 3px;
+    }
+
+    .lyrics-content {
+      margin-top: 14px;
+      color: #b4b5c2;
+      line-height: 1.9;
+      overflow-wrap: anywhere;
+      white-space: pre-wrap;
+    }
+
     .list-card {
       margin-top: 24px;
       padding: 26px 28px;
@@ -201,6 +226,12 @@
       display: flex;
       align-items: center;
       gap: 12px;
+    }
+
+    .playback-buttons {
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .song-count {
@@ -327,6 +358,18 @@
         transition-duration: 0.01ms !important;
       }
     }
+    @media (max-width: 620px) {
+      .list-heading {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .list-heading-actions {
+        align-items: flex-start;
+        flex-direction: column-reverse;
+        gap: 8px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -345,6 +388,10 @@
         <h2 class="track-title" id="player-title">Here We Are Again</h2>
         <p class="track-meta" id="player-meta">NTE10AM イェルム</p>
         <a class="youtube-link" id="youtube-link" href="https://youtu.be/UBCnNaJ_fQ0" target="_blank" rel="noopener noreferrer">YouTubeで開く ↗</a>
+        <details class="lyrics-panel">
+          <summary>歌詞を表示</summary>
+          <div class="lyrics-content" id="lyrics-content" aria-live="polite">この曲の歌詞はまだ登録されていません。</div>
+        </details>
         <p class="player-status" id="player-status" role="status" aria-live="polite">曲が終わると、次の動画を再生します。</p>
       </div>
     </section>
@@ -357,9 +404,14 @@
         </div>
         <div class="list-heading-actions">
           <span class="song-count">11 TRACKS</span>
-          <button class="random-button" id="random-play" type="button">
-            <span aria-hidden="true">⤨</span> ランダム再生
-          </button>
+          <div class="playback-buttons">
+            <button class="random-button" id="random-play" type="button">
+              <span aria-hidden="true">⤨</span> ランダム再生
+            </button>
+            <button class="random-button" id="sequential-play" type="button">
+              <span aria-hidden="true">▶</span> 順番再生
+            </button>
+          </div>
         </div>
       </div>
       <div class="song-list" id="song-list" aria-label="曲一覧">
@@ -481,9 +533,11 @@
       { title: "Daisy Crown", meta: "Empty Old City", videoId: "yHCWtVMqoig" },
     ];
 
+    const lyricsByVideoId = {};
     const player = document.querySelector("#video-player");
     const playerTitle = document.querySelector("#player-title");
     const playerMeta = document.querySelector("#player-meta");
+    const lyricsContent = document.querySelector("#lyrics-content");
     const playerStatus = document.querySelector("#player-status");
     const youtubeLink = document.querySelector("#youtube-link");
     const songButtons = Array.from(document.querySelectorAll(".song-button"));
@@ -503,6 +557,13 @@
       return `https://www.youtube-nocookie.com/embed/${tracks[index].videoId}?${params}`;
     }
 
+    function updateLyrics(track) {
+      const lyrics = lyricsByVideoId[track.videoId];
+      lyricsContent.textContent = lyrics && lyrics !== "ここに歌詞を入力"
+        ? lyrics
+        : "この曲の歌詞はまだ登録されていません。";
+    }
+
     function selectTrack(index, { autoplay = false, shuffle = false } = {}) {
       const track = tracks[index];
       selectedTrackIndex = index;
@@ -513,6 +574,7 @@
       playerTitle.textContent = track.title;
       playerMeta.textContent = track.meta;
       playerMeta.hidden = !track.meta;
+      updateLyrics(track);
       player.title = track.meta ? `${track.title} - ${track.meta}` : track.title;
       youtubeLink.href = `https://youtu.be/${track.videoId}`;
 
@@ -533,6 +595,15 @@
         : "曲が終わると、次の動画を再生します。";
     }
 
+    function selectRandomNextTrack() {
+      const currentVideoId = tracks[selectedTrackIndex].videoId;
+      const candidates = tracks
+        .map((track, index) => ({ track, index }))
+        .filter(({ track }) => track.videoId !== currentVideoId);
+      const nextTrack = candidates[Math.floor(Math.random() * candidates.length)];
+      selectTrack(nextTrack.index, { autoplay: true, shuffle: true });
+    }
+
     songButtons.forEach((button) => {
       button.addEventListener("click", () => {
         selectTrack(Number(button.dataset.track));
@@ -543,6 +614,11 @@
       selectTrack(Math.floor(Math.random() * tracks.length), { autoplay: true, shuffle: true });
     });
 
+    document.querySelector("#sequential-play").addEventListener("click", () => {
+      selectTrack(selectedTrackIndex, { autoplay: true });
+    });
+
+    updateLyrics(tracks[selectedTrackIndex]);
     player.src = embedUrl(selectedTrackIndex);
     window.onYouTubeIframeAPIReady = () => {
       youtubePlayer = new YT.Player("video-player", {
@@ -562,10 +638,11 @@
           },
           onStateChange: (event) => {
             if (event.data !== YT.PlayerState.ENDED) return;
-            selectTrack((selectedTrackIndex + 1) % tracks.length, {
-              autoplay: true,
-              shuffle: shuffleMode,
-            });
+            if (shuffleMode) {
+              selectRandomNextTrack();
+              return;
+            }
+            selectTrack((selectedTrackIndex + 1) % tracks.length, { autoplay: true });
           },
           onError: () => {
             playerStatus.textContent = "この動画は埋め込み再生できません。YouTubeで開いてください。";

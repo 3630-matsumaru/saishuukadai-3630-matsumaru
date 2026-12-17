@@ -168,6 +168,31 @@
       line-height: 1.6;
     }
 
+    .lyrics-panel {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid rgb(255 255 255 / 9%);
+    }
+
+    .lyrics-panel summary {
+      color: #f1d9e9;
+      font-weight: 650;
+      cursor: pointer;
+    }
+
+    .lyrics-panel summary:focus-visible {
+      outline: 3px solid #efb9d8;
+      outline-offset: 3px;
+    }
+
+    .lyrics-content {
+      margin-top: 14px;
+      color: #c1b6c2;
+      line-height: 1.9;
+      overflow-wrap: anywhere;
+      white-space: pre-wrap;
+    }
+
     .list-card {
       margin-top: 24px;
       padding: 26px 28px;
@@ -201,6 +226,12 @@
       display: flex;
       align-items: center;
       gap: 12px;
+    }
+
+    .playback-buttons {
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .random-button {
@@ -332,6 +363,18 @@
         transition-duration: 0.01ms !important;
       }
     }
+    @media (max-width: 620px) {
+      .list-heading {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .list-heading-actions {
+        align-items: flex-start;
+        flex-direction: column-reverse;
+        gap: 8px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -350,6 +393,10 @@
         <h2 class="track-title" id="player-title">HIGHER</h2>
         <p class="track-meta" id="player-meta" hidden></p>
         <a class="youtube-link" id="youtube-link" href="https://youtu.be/8MGJB7Rj7MA" target="_blank" rel="noopener noreferrer">YouTubeで開く ↗</a>
+        <details class="lyrics-panel">
+          <summary>歌詞を表示</summary>
+          <div class="lyrics-content" id="lyrics-content" aria-live="polite">この曲の歌詞はまだ登録されていません。</div>
+        </details>
         <p class="player-status" id="player-status" role="status" aria-live="polite">曲が終わると、一覧順に次の曲を再生します。</p>
       </div>
     </section>
@@ -362,9 +409,14 @@
         </div>
         <div class="list-heading-actions">
           <span class="song-count">36 TRACKS</span>
-          <button class="random-button" id="random-play" type="button">
-            <span aria-hidden="true">⤨</span> ランダム再生
-          </button>
+          <div class="playback-buttons">
+            <button class="random-button" id="random-play" type="button">
+              <span aria-hidden="true">⤨</span> ランダム再生
+            </button>
+            <button class="random-button" id="sequential-play" type="button">
+              <span aria-hidden="true">▶</span> 順番再生
+            </button>
+          </div>
         </div>
       </div>
       <div class="song-list" id="song-list" aria-label="曲一覧">
@@ -637,9 +689,1589 @@
       { title: "Los Angeles", meta: "春野", videoId: "UQkPbmxXPHA" },
     ];
 
+    const lyricsByVideoId = {
+      "8MGJB7Rj7MA": `借りもんであふれた
+人生だけれど
+悪くはないんだ
+君だけが分かっていてくれたら
+そんだけで良いのになあ
+
+毎日
+あくせく仕事して
+悪くないのに謝って
+そいで誰を喜ばせりゃいい？
+
+平日は鬱
+あーもうばたんきゅ~ですからね
+グッナイ
+
+All night all day
+もうなんだって
+君に逢えればOK
+今日も辛くないもんね
+I'm on my way
+今ride on すぐ向かうから
+
+君とならhigher higher higher
+君とならhigher higher higher
+Set my heart on Fire Fire Fire
+君とならhigher higher higher
+
+見つめ合うまではどうも
+いかないくらいで
+夢みたいにずっと引き延ばされている
+もどかしいシアター
+僕たち以外は
+誰もいないじゃんか、可笑しいね
+
+あくせく仕事して
+悪くないのに謝って
+それって僕のせいじゃないと思うんです
+
+平日は鬱
+この旅路は何かおかしいよ:(
+でも
+
+All night all day
+もうなんだって
+君に逢えればOK
+今日も辛くないもんね
+I'm on my way
+今ride on すぐ向かうから
+
+君とならhigher higher higher
+君とならhigher higher higher
+
+どこまでも行けるよ
+君といれば 君といれば きっと
+逢えない時間さえも
+この予感だけで翔べるわ
+
+All night all day
+もうなんだって
+君に逢えればOK
+今日も辛くないもんね
+I'm on my way
+今ride on すぐ向かうから
+
+君とならhigher higher higher
+君とならhigher higher higher 
+Set my heart on Fire Fire Fire 
+君とならhigher higher higher`, // HIGHER
+      "QxWu3sB9JMA": `ライカ、写真のこして
+撮って出したままの感じ
+次また来たら
+違うものを食べてみよ、ね
+
+また逢える日まで
+心は一つじゃなくて良いらしい
+そんな風にできてるから舗装されている
+
+巡り会うように
+わたしたちきっと
+強く惹かれあう運命だから
+書き直さないで
+ひたむきな愛の浮力に任せてみれば良い
+
+わたしのため  吹く風
+たしか予報は晴れ
+だれも知らない朝の駅から抜け出そう
+大きく吸ってみて
+冷えて乾く喉、自由だ
+
+手探りでも良い
+わたしたちきっと
+強く惹かれあう運命だから
+夜魔が来る前に
+あなたともっと遠いところへ行きたい
+
+もしも奇跡の起こらない世界なら
+わたしたちは出逢えやしなくて
+いのち芽吹くばらの花畑  星みたいな雪
+あなたのその笑顔
+知らないまま生きてた！
+
+宝物
+`, // kaleidscape
+      "vSYJk5PppF8": `乾いた砂の中でジッと灼けるような
+夢を陽射しがさえぎる
+はあ、ふざけた朝だなあ！
+泥すすって
+角砂糖みたいに寄り添っていたいよ
+
+この炎が
+この祈りが
+心を繋いでいる錨
+
+アナタみたいに強く在れば
+燦く星にいつかは届くのだろうか
+心ごと燃え上がって
+薪を以って走る
+この日々を  逃さないよう放さないよう
+生きてゆく
+
+やけに辛いチリに御乱心
+後ろの方で抗争中
+内心ヒヤッとしていまして流し込むコーク
+星の堕ちた海は燃えている
+あの夜から一番遠いとこで
+
+キミと
+まだ
+話したい
+この気持ちを携え
+どこまでも行け
+この路は月まで延びている気がしている
+灯りはいらない
+
+また話したいアナタと`, // stella
+      "lnLq-PrEMr4": `心だけ　黄昏の中で
+あの不安定な日々の方へ
+風に去っていった　君の眼差しを
+焦がれては　後の祭りなら
+覚えていたいその全てを
+変わらないのは　隣り合う昨日さ
+
+茜色に焼けた　綿菓子を眺めた
+傷だらけのママチャリ 5時のチャイムが鳴る
+乾く喉に伸びる影　不鮮明なエモーション
+思い出すのは　香りのせいかな
+
+今じゃ煙の中に吐き捨てるような痛みを汗で流した
+愛を覚えた　(恋に溺れた)
+散らかしたまま　狭い世界を持て余した
+
+巻き戻したいとかじゃない
+時々帰る場所には愛
+まだ残る青さが　今に溢れ出すから
+
+心だけ　黄昏の中で
+あの不安定な日々の方へ
+風に去っていった　君の眼差しを
+焦がれては　後の祭りなら
+覚えていたいその全てを
+変わらないのは　隣り合う昨日さ
+
+Ah just gonna with the flow ya
+I realize the time I wasted here
+僕だけが別に
+特別なワケじゃないんだって
+乾いた風に
+吹かれるまま東へ
+忘れさせてくれない　新しい予感のこと
+
+ギリギリでいいんだって
+程々でいいんだって
+たまにはさ休んで
+長い目で
+心だけ　黄昏の中で
+あの不安定な日々の方へ
+風に去っていった　君の眼差しを
+焦がれては　後の祭りなら
+覚えていたいその全てを
+変わらないのは　隣り合う昨日さ
+`, // 常懐
+      "IF8iv3TmB3I": `春めき出した
+夜のことでした
+彷徨いこんだのね
+
+暗闇の只中に一人きり
+楽しいことなんてなんもないと思ってたわ
+けれど
+きみがあらわれた
+
+どくどくしている
+胸が侵されていく
+暖かい風が腐らせてゆく
+
+早く
+
+おにさん、手のなる方へ
+咲いた仙人掌の花
+前夜、わたしの夢を見たよね
+だからそうだよね
+
+ね
+
+このままで居たいって、え
+このままじゃ痛いってえ
+きみのことを想うと
+胸のとこが浅く、細くなった
+おにさん、手のなる方へ
+おいで下さいね
+
+あのときわたしになにがあったかで
+逢えなくなってしまった
+一生
+
+蒔いた
+水やりすぎた
+不快な土を探した
+悪い子でごめんって謝りもした
+ふざけているのは世界じゃない、わたし
+
+早く、ねえ
+
+おにさん、手のなる方へ
+咲いた仙人掌の花
+前夜、わたしの夢に出たよね
+だから、両想いだ
+
+だ
+
+もうすぐほら夜が明ける
+鐘が知らせる
+だからもう終わりなんだよ
+善よ急げ、手のなる方へ！
+裏
+那由多の眼
+
+捕まっちゃった♩`, // 鬼ごっこ
+      "ltl0sJhyC_I": `これから始まる舞台の
+一章には何を登場させよう？
+
+気になる目    癖になるし
+どこまでついて来るの？
+商いと夢の気泡
+やむを得ないこともあるよ
+
+君の知らない世界が
+まだ視ないだけの群像が
+透ける「ちょっと待ってよ」
+
+終わらない航海もいいじゃんか
+最後まで降りないで
+オンステージほら万全だ
+軌跡のような一手を魅せて！
+SHOOTIN'   STAR
+燃えてくんだよ   燦きに任せ
+SHOOTIN'   STAR
+それでも良いならついてきて
+
+下は上に倣って
+つまらない唄を歌った
+星の涙   乾いていくのが
+唯、もどかしかった
+あなたのいない惑星に
+意味はない
+
+燦燦と充ちていく
+微笑みはキレイだ
+オンステージすべて掻っ攫うアイサイト
+こんな即興曲も良いじゃんか
+最後まで付き合って
+弦は今か今かと待っている
+
+終わらない航海もいいじゃんか
+最後まで降りないで
+オンステージほら万全だ
+軌跡のような一手を魅せて！
+SHOOTIN'   STAR
+燃えていくんだよ燦きに任せ
+SHOOTIN'   STAR
+それでも良いならついてきて
+ついてきて
+眠れない夜
+`, // Bubbles
+      "YX40ZDUIJT8": `今はほら
+この風にゆられ行くように
+ふらふらとただ歩こうぜ
+
+街行く人  知らない唄
+わたしはたしかに呼吸をしている
+遠いとこで汽笛は鳴く
+心きらめく
+
+あなたを照らす日々は
+心をゆらす音は
+きっと愛にあふれている  ずっとそれを信じている
+その手に引かれたなら
+不器用でも踊ってみればいい
+それはきっと愉快だと思うよ
+
+あの向こう
+丘みたいな花畑へ
+よーいどんで  ほら走ろうぜ
+
+くだらなくて笑える夢
+旅には要らないものばかりを
+あれもこれも持っていこう
+喜劇みたいに
+
+あなたが歩く路に
+光をさがす旅に
+きっと愛はあふれている  ずっとそれを信じている
+ひときわ風が吹いて
+熱を浚う
+わたしは背中を押されるように
+脚を一歩  踏み出す`, // アレグロ
+      "1T6A2YN5tLE": `うつろう季節が
+わたしを置き去りにしていく
+底のない空白
+朽ち果てる前に
+
+触れちゃあいけないような
+世界のひみつ暴いて
+何もかもが星の渦に飲まれて
+消えてしまうとしても、わたしは
+
+行き先も決めず
+辺りは灰色
+ねえ、どうしたらきみみたいになれたの
+今日雨だよ
+
+もう何もかんも疲れて
+途方に暮れて分からない
+引力のない街でわたし浮いていく
+後悔なんてしてない
+ただ
+おいていかないで欲しいだけ
+それだけだ
+
+かなしみを燃やして
+足元を照らしてきた
+灯を上へ掲げよ
+
+触れちゃあいけないような
+世界のひみつ暴いて
+何もかもが星屑になっても きみのこと必ず見つけるよ`, // Paper Plane
+      "QDMRt_iv7D4": `ここに歌詞を入力`, // 星祝
+      "b90uYz8XKDI": `君のことを考えてしまうのだ
+一人じゃなんも
+出来ないような困ったちゃんだから
+私がいなきゃ
+しょうがないなって足早に往く
+
+でたらめなセット
+だらけたスパンコール
+今宵なにが起こるのかとfatso (on)
+つまんない台本なんていつでも破り捨てちまえ
+
+刺激がちょっと足らないようで
+翼が生えそうだ
+うしろ正面だあれ
+
+君の書いたソナタからハイになっちゃって
+ばかみたいに繰り返して
+その声を焼き付けた
+夜が今も終わらないからさあ！
+だからずっと踊っていよう
+
+ふざけた合図で
+踵を返す
+慣れた手つきで次のステップ・オン・ステップ
+
+この世界のことなんてどうだっていいし
+私は私なの
+君もそうでしょ？
+
+癒えない傷はない
+明けぬ夜はない
+心配しないで
+もたげたその枕を
+濡らすことなどないんだよ
+
+眩しい光の裏で
+
+君の書いたソナタからハイになっちゃって
+ばかみたいに繰り返して
+その声を焼き付けた
+夜が今も終わらないからさあ！
+だからずっと踊っていよう
+
+ばかみたいに踊っていよう？
+
+君の好きなフレーズを`, // WØNDERLUST
+      "0v96T5XtWdQ": `毎度ありがとござます
+はじめてはただ覗いてみただけで
+愛とは何でしょう？
+テレビとかドラマで言うけど
+
+スパッとalarm止めて (yeah)
+もーちょいゆめ見せて
+天気もわるいでしょ？
+
+一方、顔洗って (yeah)
+もう、ニュースとか見ちゃって
+
+この差は何なんでしょう？
+
+答えは：ない   いない  のばあ
+誤算だって行こ
+ギラギラのPhase
+
+OH!!
+マジでキリないなレス
+積読しちゃうの
+オモロいインターネットの裏側
+もういやいやいや！
+感覚だけ not for あたしの船
+No way!!
+Your way 自分で決めなさいよ
+
+O-ai-o, o-ai-o, oh
+O-ai-o, o-ai-o, hmm
+O-ai-o, o-ai-o, oh
+加速するHighway
+まだまだいけんね？
+
+Biteかみつけロックンロール
+ほら捕まって
+Barちゃんと下げな
+すぐに急転直下！
+
+スパッとalarm止めて (yeah)
+もーちょいゆめ見せて
+今日は寒いでしょ〜？
+
+あたしは見せらんない！ (mada)
+完全無欠だって
+時には怠けたいの
+
+君の元へ
+未来とか分からないままフラフラ
+泣いてる顔、似合わないよ
+見て
+
+キラキラのStage
+
+OH!!
+マジでキリないなレス
+積読しちゃうの
+オモロいインターネットの裏側
+もういやいやいや！
+感覚だけ not for あたしの船
+No way!!
+Your way 自分で決めなさいよ
+
+O-ai-o, o-ai-o, oh
+O-ai-o, o-ai-o, hmm
+O-ai-o, o-ai-o, oh
+加速するHighway
+まだまだいけんね？`, // OH!!
+      "-6Wx3fZy6MI": `暇じゃないなら
+働いて
+Oldなレコード(屋) 
+見つけて 
+裸体 隠してほしいけど
+
+分からない
+忌み嫌うのも
+堪らない
+このお一人様感
+捕まりお預けどうぞ
+
+ばっかみたいに
+うぉーあいにー
+対比できない 会敵したくない鎧まとわい
+除けて
+氷砕いただけ
+
+ばっかみたいっしょ
+こんなんで
+退避できない
+愛なんてしたくない古い呪い
+らび らびんゆー
+
+怠惰に肥えてく
+あいつのことがきらい
+かさぶたのワケなら
+優しさがきっと視ていた
+
+7inchに収まりたくない
+ヘヴンから才ってまとめたくなくない
+めちゃ太って抗うよ
+の域 
+
+ばっかみたいに
+うぉーあいにー
+無いにできない
+あなたがばっかみたいに
+輝くせいで
+あたし今日も眠れない夜
+
+ばっかみたいに
+うぉーあいにー
+対比できない 会敵したくない鎧まとわい
+除けて
+氷砕いただけ 
+
+ばっかみたいっしょ
+こんなんで
+退避できない
+愛なんてしたくない古い呪い
+らび らびんゆー 
+
+da da.. `, // Venus Flytrap
+      "IX3HB7JYB1E": `ここに歌詞を入力`, // Heartbeatbox (Hylen Remix)
+      "VPeu55ZCKm8": `ノー無問題
+アテになんない・信じらんない
+それでも素敵だって
+思えるそんな私で良かった
+
+腹がよじれるような話があって
+碌なことでもないケドさ
+いつもの場所で待っていたんだ
+何方ともなく
+
+夢みてても目が醒めても
+正しく視えなかった
+
+バカみたいだ
+いつまでも続くと勝手に思い込んで
+ダメみたいだ
+私はもう
+あなたを愛せなくなって
+Overtime
+私のせいにしていいけどさ
+Overtime
+あなたの影だけ追ってしまうんだ
+今でも
+
+ぬるい夜
+誤魔化さないで
+イライラしてしまってる
+私はこんな筈じゃなかった
+拾い上げられたくなかった
+
+穴が空くほど見つめあったって
+今はどうにもならなかった
+仄かに雨の香りがしていた
+
+何方とも
+
+バカみたいだ
+いつまでも続くと勝手に思い込んで
+ダメみたいだ
+私らもう
+お互い愛せなくなってる
+Overtime
+私のせいにしていいけどさ
+Overtime
+あなたに追いつきたいと思ってる
+今でも
+
+もう疲れてしまったんだ
+命を乾かすのにも
+
+ウソにしても夢にしても
+冗談ほんまキツいわ
+過ぎたことも
+いつからだろう手遅れだったずっと
+
+バカみたいだ
+いつまでも続くと勝手に思い込んで
+ダメみたいだ
+私はもう
+あなたを愛せなくなって
+Overtime
+私のせいにしていいけどさ
+Overtime
+あなたの影だけ追ってしまうんだ 今でも
+
+あなたに追いつきたいと思ってる
+今でも`, // OVERTIME
+      "ZkCUJ80cuxo": `もうぜんぶ知りません
+大人たち
+いうことなし
+そこ退いて業なし
+改めてくれ
+もうぜんぶ要りません
+仇なし
+ほんま莫迦じゃね
+心だけは
+今も放さない
+
+目障り
+TYPE and BEAT
+正しくないのは片脚だけ
+後は引くだけ
+君のことだけ
+ 
+Scream all you want
+No one can hear you
+だれが見定めていいって
+いったの
+私だけのもの
+ 
+Scream all you want
+No one can hear you　　
+だれが応えてもいいって
+いったの
+お呼びじゃないから
+
+もうぜんぶ知りません
+大人たち
+いうことなし
+そこ退いて業なし
+改めてくれ
+もうぜんぶ要りません
+仇なし
+ほんま莫迦じゃね
+恐ろしく感じるのならば
+Leave me alone
+
+いとも易く大人を売って
+真に傾倒してんのだあれ
+Just sinking holes in my mind
+ 
+けれども
+間違った愛が愚かに全部ぶっ壊した
+も一度ここで
+浸ることも
+ 
+Scream all you want
+No one can hear you
+だれが見定めていいって
+いったの
+私だけのもの
+ 
+Scream all you want
+No one can hear you　　
+だれが応えてもいいって
+いったの
+お呼びじゃないから
+`, // Buddha
+      "k3DRBO0-qjE": `Baby I'm sorry
+Cause I can stay no more
+There's a voice I trust
+And I'm sorry
+Cause I can't feel the pain
+A slightest mistake can be fatal
+
+The moon bright for you
+And we can heal the hurt
+There's no same?
+Keep holding on
+And we can feel your soul
+Getting cold, silently
+
+Pretty eyes when my heart seems to break
+Do we need to my proof on the night
+Love you best when you are sad
+Need to feel that I am on the line
+Distantce and time are meaningless for us
+
+The moon bright for you
+And we can heal the hurt
+There's no same?
+Keep holding on
+And we can feel your soul
+Getting cold, silently`, // september
+      "zP_QOjij-g8": `ここに歌詞を入力`, // 鬼ごっこ (ariol Remix)
+      "awKN7Tav5NQ": `あなたは幽霊みたいに宙へ浮かぶ
+また流星に乗って遊泳してる
+さて一方いま一歩
+踏み込めない僕のフリートーク
+
+海はだんだんと暮れていく
+これは簡単な torture 惨惰たる 状態
+Ah 沈黙のシーサイド
+
+ねえどうだ 頭ん中のそう
+扁桃体 真ん中の方
+いつも散々会議して
+結果回答回避して
+でも今日はちゃんとして
+正装指定検討して
+尊重して延長して
+ほらヨロコビ・インサイド・ヘ ッド
+
+どっかで聞いたような
+台詞は結局ノーマル
+でもあなたはゴーストタイプ
+無効だ
+
+さながらパーティー
+奏でるハートビートボックス
+もう ABCからDも言えない
+ああ 不甲斐ない僕は黙って
+まるでファリーン相手のバンビ
+語彙力素寒貧
+助けてファンキーミュージック
+ああ 夜を救ってくれよ
+
+僕を救ってくれよ
+
+その笑顔はロングボウ
+目が合えば最後
+言葉は飛んで
+見惚れて転んで
+
+何気なしの one shot two kills
+呆気ないぜミッション中止
+完璧なエイム まさにエイペックス
+
+ねえ僕は傾向・対策ばっかを本で読んだって
+実際安心安全の位置で完全防備して
+でも今日は今日はってベットしてスッちゃってそんなんで
+Everyday ずっとカナシミ・イン サイド・ヘッド
+
+遠くで鳴ってるゴーサイン
+あなたを消してくトワイライト
+髪がなぞるコーストライン
+揺らいだ
+
+さながらパーティー
+奏でるハートビートボックス
+もう ABCからDも言えない
+ああ 不甲斐ない僕を笑って
+まるでファリーン相手のバンビ
+語彙力素寒貧
+助けてファンキーミュージック
+ああ 夜を救って
+
+さよなら前に言わなきゃハートビートボックス
+消えそうな哀しき我愛你よ
+ああ 夜を救ってくれよ
+
+僕を救ってくれよ`, // ハートビートボックス
+      "C_P5UavkM5I": `貯daria 仕事 baby
+wassup 胎からステーションへ すべり込む
+分かった人と上へ
+ただ後片付けが怠いだけ
+
+どうしたって縛られますし？
+異端なんてまして要らないし！
+こんなんもうどうすりゃいいん scar
+隣りにブロー
+
+別に君のことなんて知らないし
+好きに泳げよ
+歌えよ
+この展開を引っ張って！
+
+いなたnai
+僕のステータスを
+並べてそろえるみたいだ
+adar まだ他力して
+下手な嚥下 繰り返して
+いなたnai
+コクと利便性が
+並べてそろえるみたいに
+ただ まだ 他力した
+おいとましてんで 好きにすりゃ ええ
+
+wassup 胎からステーションへ すべり込む
+分かった人と上へ
+ただ後片付けが怠いだけ
+
+どうしたって縛られますし？
+こんなんもうどうすりゃいいん scar
+
+いなたnai
+僕のステータスを
+並べてそろえるみたいだ
+adar まだ他力して
+下手な嚥下 繰り返して
+いなたnai
+コクと利便性が
+並べてそろえるみたいに
+ただ まだ 他力した
+おいとましてんで 好きにすりゃ ええ
+
+このフレーズ統べて
+ムリ筋にしたって
+
+このフレーズ統べて
+掛売しちゃって
+
+このフレーズ統べて
+
+ただ煙に巻いて
+逃げ切れば良い`, // EGO
+      "UyAcwI-vP64": `ところでホントの
+君はそんなんじゃないよね
+弛い眼つき
+その奥の本性
+魅せてよ
+
+こんなに心浮く
+嘘でも快く浸れるなら
+今はそれだけでいい
+
+君とdance dance
+踊ろうよ
+息も忘れて
+まだ恋してたいんだ
+Know that you should
+二度と明けない夜を
+ここでtake it or leave it
+好きにしていいから
+有り得ない顛末も
+君とdance dance
+今も
+愛したいだけ
+
+正しいモノばかりじゃ
+We get into a fight
+取るに足らないさ
+Can I give me a ride home
+もう少し
+耐え凌いで
+はぐれてしまわないで
+その先を見ていこ
+Check it out
+
+美しく衰えていく
+変わらない世界を
+君と居たいだけ
+只それだけのことに
+こんなに焦がれるのに
+
+君とdance dance
+踊ろうよ
+息も忘れて
+まだ恋してたいんだ
+Know that you should
+二度と明けない夜を
+ここでtake it or leave it
+好きにしていいから
+有り得ない顛末も
+君とdance dance
+今も
+愛したいだけ`, // D(ev)il
+      "AEKlhaEjiMg": `冷えた手のひらをつかんで
+何度もとかしたよね
+やけに汗っかきなこの手が
+どうしても嫌いだった
+けど
+何でも良いんだよ
+どんなウソだって良いよ
+上手く言えないだけだったんだ
+今はそれも愛しいね？
+ 
+Slowly 時が流れていっても
+Lonely call me up ダメならいいけど
+すれ違って
+また戻って
+You still on my KODAK
+
+ああ
+赤煉瓦の配水塔に触れながら
+淡い期待ばかりしていた夕景
+なつふくの正しさ
+ボタンを外した
+白けた骸のよう
+ 
+だけど今はそれぞれのway
+見てるよ 同じ風景
+間違いさがし まるで
+Thinkin’ bout it
+乾いた風に吹かれ Sunny day
+何もかんも全部
+Thinkin' bout it
+ 
+(um Thinkin' bout it)
+
+この距離が離れていっても
+Lonely call me up たまにはいいでしょ？
+すれ違って
+また戻って
+You still on my KODAK
+
+何でも良いんだよ
+どんなキミだって良いよ
+上手く言えないだけだったんだ
+誤解なんだ
+ゴメンね
+
+Slowly 時が流れていっても
+Lonely call me up ダメならいいけど
+
+この距離が離れていっても
+Lonely call me up 
+たまにはいいでしょ？
+すれ違って
+また戻って
+You still on my KODAK
+
+すれ違って
+また戻って`, // KODAK
+      "49g0iHue8zg": `You are the reason
+どうしても触れたくない
+祈りの歌で Keep it under wraps
+ただ That's the only thing in this world
+構わないんだ
+それでも今 why? why?
+
+Runnin'バカみたい
+僕ばかりが failed
+正しくなれない
+I was in love with you
+どうしても戻れない
+That I'll be here
+永遠に
+
+Cash out right now
+君から
+We can make plans
+放して
+Cash out right now
+Walking away
+
+Cash out right now
+Walking a
+Take me to right where you like to
+愛に麻痺してた
+この肺
+
+Ay do you be seeing those signs
+They say Iʼm just in time yea
+And I dodged it right
+Iʼll let this one slide
+
+And I turn outta sight outta mind
+You and I had a say in the fire
+I look around and I swim with the benzo
+Say goodbye through the window
+
+Taking a step on the road
+She getting outta control, yea yea
+High up yeah Iʼm in the zone
+She out here ready to go
+
+Iʼll break away come back to you
+You take the blame I want you to
+I go insane you want me to
+Maybe lately
+
+Cash out right now
+Walking away
+
+We can make plans
+Turning away
+Cash out right now
+Walking away
+
+Cash out right now
+Walking a
+Take me to right where you like to
+I donʼt mind do what you like to
+
+Cash out right now
+Walking away
+We can make plans
+Turning away
+Cash out right now
+Walking away
+
+Take me to right where you like to
+I donʼt mind do what you like to
+
+Take me to right where you like to
+I donʼt mind do what you like to
+Take me to right where you like to
+I donʼt mind do what you like to`, // cash out
+      "mDhlwTLNqko": `寂しさを飴にしたような
+黒く光る目は遠く
+背中に顔をうずめる
+すぐに眠くなる
+i wanna be with you
+
+これからの話とか
+意味がないから
+明日、知らないところへ行こうか
+
+「さよなら」とか重い言葉じゃなくて良い
+そのままたましいのようにやさしく抜き出るあなたの声を聞かせて
+
+続きのない部屋
+灰皿埋めて
+鍵盤に手を置いた
+乾くままに求める
+ひとりでに傷つく僕ら
+
+気まぐれでも甘い夜に変わりはない
+しあわせでありますように
+淡い　ライトが照らす夜道を　どこまでも
+
+いばらを素手でつかむような
+こわいもの見たさで
+自分を傷つけて泣いてる
+さみしさのかたまりなんだ、
+
+生まれ変わっても変わらないだろう
+あなたがあなたであること、確かめられるのならば
+
+「さよなら」とか重い言葉じゃなくて良い
+そのままたましいのようにやさしく抜き出るあなたの声を聞かせて`, // キャラメル
+      "-P-SgEFh-SY": `分からない
+聴牌
+ねえ、まだ足りなくない？
+下らない night,right.
+ふざけないで stay the night
+そう、あこがれの先パイ
+ねえ、まだ足りなくない？
+見つけて hold me so tight
+ここからは keep it real
+
+とても不快で
+まだ見えなくて
+まとわり付くレイヴ
+ひしめき合って
+心地良くて
+抜け出したんだ
+
+澱み狂えお前さまよ
+忘れないで
+その跡は決して消えないってことを
+
+僕らlimbo
+変われない
+I just wanna say that i love you so
+limbo
+止まれない
+Tryna get trapped again
+僕らlimbo
+変われない
+I just wanna say that i love you so
+limbo
+止まれない
+Tryna get trapped again
+
+ねえ、まだ足りなくない？
+下らない night,right.
+ふざけないで stay the night
+そう、あこがれの先パイ
+これじゃ終わらせない
+激しく hold me so tight
+ここからは keep it real
+
+手脚もがいて
+無様なよーねｗ
+心地が良いわ
+さらば短い春の夜も
+だって、狼狽？んー
+
+泥だらけのその両手を
+いつまででも拭わない
+決して許さないので、ね
+
+僕らlimbo
+変われない
+I just wanna say that i love you so
+limbo
+止まれない
+Tryna get trapped again
+僕らlimbo
+変われない
+I just wanna say that i love you so
+limbo
+止まれない
+Tryna get trapped again
+
+僕らlimbo
+変われない
+I just wanna say that i love you so
+limbo
+止まれない
+Tryna get trapped again
+僕らlimbo
+変われない
+I just wanna say that i love you so
+limbo
+止まれない
+Tryna get trapped again
+
+(limbo limbo..)`, // Limbo
+      "gCFk7iMxJI0": `ミッドナイト世も
+終わりなんで
+行かなくても誘いなって
+月と沖の中
+どこまでも行けそうだ
+
+思えば
+まだ幼かった
+あのたわむれのような日
+ロマンス
+ただ君と二人
+正しくなりたい
+
+いつかこの身体から
+ただ抜けていく魂のことなんて
+今は知らなくて良い
+この身一つ預けて共に逃げようよ
+
+천사처럼
+だれも知らない
+천사처럼
+ところへ行こうよ
+
+ナイロンの糸が良いって
+話した湾岸で
+ぼくはただ祈った
+この夜を止めて、と
+
+思えば
+まだ幼かった
+あのたわむれのような日
+ロマンス
+ただ君と二人
+正しくなりたい
+
+いつかこの身体から
+ただ抜けていく魂のことなんて
+今は知らなくて良い
+この身一つ預けて共に逃げようよ
+
+いつかこの身体から
+ただ抜けていく魂のことなのに
+こんな愛おしくて
+忘れたくない音ばかり
+あふれてんの
+
+천사처럼
+だれも知らない
+천사처럼
+ところへ行こうよ`, // Like A Seraph
+      "Li_zjT83Qjs": `こんな世界なら裏っ返して
+難航海ぶっ跳ばして
+ハイんなって
+屋上からダイブしたい
+まぎらわしい恋の扮装
+何光年とっちらして
+どうかしてる
+屋上からダイブしたい
+
+どうしてもまだ足りない
+威しなら許さない
+もう許さない
+豊年奪って逃げるわ
+惨めな姿形でも
+
+Step by step
+ひたすらに夢をもって
+Step by step
+それぞれ歩み出すんだ
+つまらんから
+おもんないから
+一足先おさらばするわ
+ばいばい！じゃあまた来世
+
+いつまでも変わらない世界
+誰が決める人生の正解
+自分で作って壊して繰り返して
+好きなようにすればOK
+この世界変える必要もないし
+合わせてく必要もないし
+ただマイペースに頑張っていこう～
+
+Step by step
+迷わずに夢を追って
+Step by step
+誰になんと言われても
+やりたいことは
+やればいいのさ
+やりたくないことはこっちから
+ばいばいじゃお先に失礼！
+
+なんとかなるでしょほら
+見上げれば空
+
+もう良いから泣いてないで
+こっちおいで
+シャイなレイディー
+慄くなかれ  いなせ
+その身体は  また
+
+Step by step
+ひたすらに夢をもって
+Step by step
+それぞれ歩み出すんだ
+つまらんから
+おもんないから
+一足先おさらばするわ
+ばいばい！じゃあまた来世`, // Soooo Many Problems
+      "DVbWYcVWMdI": `会えない日にも考えている
+
+はやりのphraseから
+抜け出せないで
+仮もんのコトバ
+生き甲斐にしちゃってなんだか
+合わせる顔がないや
+君は今何をしているの？
+
+この手につかめるモノは貧しく
+思えちゃうから  つまらないから
+ほいほいと
+放り出して壊しちゃうの
+いやんなっちゃう
+
+会えない日にも考えている
+買えない物を眺めている
+全部同じに思えた
+君以外は
+取るに足らないぜ
+
+マックのstyle  まんまでgoes on
+仮もんのコトバ
+生き甲斐にしちゃってなんだか
+ダサいとかでは済まない
+けど
+君のことは騙したい
+
+あの手この手で言い訳している
+ボウリングが下手くそ  boringな一途
+どんどんと
+溝の方へ滑り落ちて
+いやんなっちゃう
+
+会えない日にも考えている
+買えない物を眺めている
+全部同じに思えた
+君以外は
+取るに足らないぜ
+
+ナイスなマスに停まっている
+買えない物を眺めている
+全部同じに思えた
+君以外は
+取るに足らないぜ`, // DAYBYE
+      "YCsTHNDFwTU": `こっち来ないで、私いったよね
+さっさと行って、何も聞きたくないわ
+言い放って眠れない夜の長さ
+あ〜・・・
+
+ふらふらしても
+咎めがない
+ふと気付いても
+手遅れ
+
+墓荒らし
+夏の嵐はどうも
+悩ましいんだね
+
+もうどれもこれも何もいらない
+どうしたってもう肌も逆立つくらい
+愛されたい されたい
+この眼が黒いうちに
+内な叫び
+
+うだうだしてたら、もう
+こんな生涯すぐに果て迄
+着いちゃう
+I'm thinkin' bout you
+
+夜更かしちゃった、鉛の瞼で
+また明日って、約束をした日には
+言い放って眠れない夜の
+宇宙という籠よ
+
+もうどれもこれも何も要らない
+どうしたってもう肌も逆立つくらい
+愛されたい されたい
+この眼が黒いうちに
+内な叫び
+
+ああ
+んもうこれもあれも何もいらない
+どうしたってさ君と添い遂げたい
+散々好きにさせといて
+お手付きが上手いのね
+敵わないわ`, // Toxic Luv
+      "slUpzFJR8eU": `幼い慰みだと
+分かっているのに
+腹は減るのだから
+今日も家へかえろう
+扉を開ければ
+そこには形あるもの
+ 
+忘れないで
+君にかわる人など
+居やしないよ
+ 
+正しくないのさ
+U.F.O
+いつまでも変わらない愛を
+祈りみたいで
+少しも怖くないと思った
+
+正しくなくても
+U.F.O
+いつまでも変わらない歌を
+それはもう
+いつの日かの十字架と
+何ら同じなのさ
+ 
+どっちから話し出すかって
+いじらしくなって
+缶蹴り飛ばした夜
+ 
+そっちから謝ってくれたなら
+許して余るわ
+抱きしめてしまいそうだわ
+
+ばっちくないよ
+ぜんぶ素敵なもんだよ
+厭世の胎から
+生まれい出てしまう
+悲しいエイリアン
+次に会えた時には
+きっと愛してみせて
+新しい星界を
+漂っても
+ 
+忘れないで
+君にかわる人など
+ 
+忘れさせてよ
+U.F.O
+いつまでも愚かなわたしは
+延々と
+蔑まれたことに悩んだ
+
+正しくなくても
+U.F.O
+いつまでも変わらない歌を
+それはもう
+いつの日かの十字架と
+何ら同じなのさ`, // U.F.O
+      "x38SrrqASQc": `Ready for love
+迷わないでよ
+Know that you should
+未だ強くは有れない
+確かにそこにあって
+有りの儘 愛し合って
+
+あなた soppy
+故に hopeless
+like a cupid
+unlike a stupid
+わたしどうせ
+恋に対して怯んだって
+I'll make you falling hard
+Feel so hard
+
+You and me
+碌な年月など生きてなかった daylight
+好きを知ることに
+ただ成れない気がして
+募って
+
+あなた soppy
+故に hopeless
+like a cupid
+unlike a stupid
+わたしどうせ
+恋に対して怯んだって
+I'll make you falling hard
+Feel so hard
+
+Make you feel my love, right? hum...
+Baby sings the blues tonight
+Yeah
+あとどれくらいを
+耳をすませて
+Take it or leave it
+
+あなた soppy
+故に hopeless
+like a cupid
+unlike a stupid
+わたしどうせ
+恋に対して怯んだって
+I'll make you falling hard
+Feel so hard `, // 21
+      "gN0PagvIV9w": `Close quarter and two fridges
+Don't have time to spend with you
+What should I say to you
+With nothing in between us
+
+Would it make you
+feel better, true love
+You make me better
+But I don’t know just what you’re worth
+So good bye, Bye
+
+I'm never gonna love you like that girl
+Whatever that you want, I envy you
+'Cause you're the reason that I lie awake
+You and me
+
+Close quarter and two fridges
+Don't have time to spend with you
+What should I say to you
+With nothing in between us
+
+As you part from, part from me
+Cry, you make me cry
+'Cause I don’t know just what you’re worth
+So good bye, bye
+
+I'm never gonna love you like that girl
+Whatever that you want, I envy you
+'Cause you're the reason that I lie awake
+You and me
+
+I'm never gonna love you like that girl
+Whatever that you want, I envy you
+'Cause you're the reason that I lie awake
+You and me`, // Broadcast
+      "9FbOvkHlgwA": `ここに歌詞を入力`, // Broadcast (Mossari & Radianth Remix)
+      "A6YGvdSr06k": `このまま
+悪戯ばかりしないで
+もどかしい
+「またね」から始まった問いは
+夢にまで出てしまう
+
+この荷は余りにも重い
+恋にはあまり良い訳じゃない
+けれども覗く世界は
+きっとキレイだ
+
+君がそばで笑って
+乾いていくように
+見ていたい
+感じていたいの
+この夜中を全て惑わせたい
+
+(da da da da..)
+夜風のしわざにして
+(da da da da..)
+こんなもんでいいか
+
+この身は余りにも脆い
+言葉も味方とは思えない
+それでも続く世界なんて不要だ
+
+君がそばで笑って
+乾いていくように
+見ていたい
+感じていたいの
+この夜中を全て惑わせたい
+
+(da da da da..)
+夜風のしわざにして
+(da da da da..)
+こんなもんでいいか
+
+さよなら恋心
+愛してた
+さみしくなんてさせやしないよ
+ねえ
+連れて行って
+まだ見ぬ世界のその先へ`, // Love Affair
+      "nl_uPwtlhJI": `雨は降る
+エッセンスとけてる
+あの夜にとうと消えて
+涙は枯れてしまって
+幼い遊びのようで
+味のない哀を抱いて目をつむる
+
+わたし恋をしてたみたい
+幻にだってなりたい
+嘘つく青　つくづく阿呆
+交われないよ
+認め合って撚り合って
+それだけで良かったけれど
+思い出せば　それすらまだ敵わないな
+
+雨は降る
+エッセンスとけてる
+あの夜はカーテンの向こう
+大人になりたいと思った
+でも忘れたくはない
+やわくないコットン抱いて目をつむる
+
+もう過ぎて痕は消え行くだけ
+本当に思い残してない
+笑み装って雨上がりこの街に
+消える呼吸
+
+わたし恋をしてたみたい
+幻にだってなりたい
+嘘つく青　つくづく阿呆
+交われないよ
+認め合って撚り合って
+それだけで良かったけれど
+思い出せば　それすらまだ敵わないな`, // Cinnaber
+      "6boVphr0HYo": `ずっと眼前で争って傷つけ合うから
+眠ったフリして逃げた
+きっと存在でトラブって
+居場所を失くして嘆いてるだけ
+
+心が燃え盛ってる
+喉元が焼けてく
+愛されたいだけなのに
+手段が違ってる
+言葉が燃え盛っている
+呼吸さえ歪んでく
+愛されたいだけなのに
+嘘みたい
+
+同じ肢体で繋がれない
+甘い独占欲の下に
+不埒なまま濁った
+思い出すこともできない
+肺の燻ぶる気持ちを
+浅い夜攫って
+
+心が燃え盛ってる
+喉元が焼けてく
+愛されたいだけなのに
+手段が違ってる
+言葉が燃え盛っている
+呼吸さえ歪んでく
+愛されたいだけなのに
+嘘みたい`, // Kidding Me
+      "UQkPbmxXPHA": `I know your both sides
+Should just be me
+That knows your bad side
+はみ出したコントロール
+刳り除くオンロード
+となりあわせ
+
+棲んだような気配と
+あざやかな致死がわたしを
+連れ去ろうとして
+いる気がするんだ
+
+Fallin' apart all the night
+I just wanted to say
+thank you but why
+祈りだけが
+私の中で生きている
+
+Told me that you were right
+I just wanted to say
+thank you but why
+あなただけが
+化石になってしまえば
+
+呼吸をしていても
+ことばを尽くしても
+分かり合うのはムリ、きっと
+彼は法に則って
+今にも泣きそうで
+ただ正したいだけなのに
+
+棲んだような気配と
+あざやかな致死がわたしを
+連れ去ろうとして
+いる気がするんだ
+
+Fallin' apart all the night
+I just wanted to say
+thank you but why
+祈りだけが
+私の中で生きている
+
+Told me that you were right
+I just wanted to say
+thank you but why
+あなただけが
+化石になってしまえば
+
+さよならと
+くらしは
+天秤にかけていいか
+ひとりで生きてしまえば良いよ`, // Los Angeles
+    };
     const player = document.querySelector("#video-player");
     const playerTitle = document.querySelector("#player-title");
     const playerMeta = document.querySelector("#player-meta");
+    const lyricsContent = document.querySelector("#lyrics-content");
     const youtubeLink = document.querySelector("#youtube-link");
     const playerStatus = document.querySelector("#player-status");
     const songButtons = Array.from(document.querySelectorAll(".song-button"));
@@ -659,6 +2291,13 @@
       return `https://www.youtube-nocookie.com/embed/${tracks[index].videoId}?${params}`;
     }
 
+    function updateLyrics(track) {
+      const lyrics = lyricsByVideoId[track.videoId];
+      lyricsContent.textContent = lyrics && lyrics !== "ここに歌詞を入力"
+        ? lyrics
+        : "この曲の歌詞はまだ登録されていません。";
+    }
+
     function selectTrack(index, { autoplay = false, shuffle = false } = {}) {
       const track = tracks[index];
       selectedTrackIndex = index;
@@ -669,6 +2308,7 @@
       playerTitle.textContent = track.title;
       playerMeta.textContent = track.meta;
       playerMeta.hidden = !track.meta;
+      updateLyrics(track);
       youtubeLink.href = `https://youtu.be/${track.videoId}`;
 
       if (youtubeReady) {
@@ -709,6 +2349,11 @@
       selectTrack(randomIndex, { autoplay: true, shuffle: true });
     });
 
+    document.querySelector("#sequential-play").addEventListener("click", () => {
+      selectTrack(selectedTrackIndex, { autoplay: true });
+    });
+
+    updateLyrics(tracks[selectedTrackIndex]);
     player.src = embedUrl(selectedTrackIndex);
     window.onYouTubeIframeAPIReady = () => {
       youtubePlayer = new YT.Player("video-player", {

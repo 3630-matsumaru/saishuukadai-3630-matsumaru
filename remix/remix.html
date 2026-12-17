@@ -79,14 +79,154 @@
       line-height: 1.7;
     }
 
+    .player-card,
     .list-card {
       overflow: hidden;
       margin-top: 24px;
-      padding: 26px 28px;
       border: 1px solid rgb(255 255 255 / 9%);
       border-radius: 20px;
       background: #1a1e2b;
       box-shadow: 0 18px 50px rgb(0 0 0 / 20%);
+    }
+
+    .player-card {
+      padding: 28px;
+    }
+
+    .video-frame {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      border-radius: 14px;
+      background: #0b0c11;
+    }
+
+    .video-frame iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .player-content {
+      padding-top: 22px;
+    }
+
+    .now-playing-label {
+      margin: 0 0 10px;
+      color: #a7a5dc;
+      font-size: 0.72rem;
+      font-weight: 750;
+      letter-spacing: 0.16em;
+    }
+
+    .track-title {
+      margin-bottom: 5px;
+      font-size: clamp(1.35rem, 4vw, 2rem);
+      line-height: 1.3;
+      overflow-wrap: anywhere;
+    }
+
+    .track-detail {
+      margin-bottom: 8px;
+      color: #b4b5c2;
+      overflow-wrap: anywhere;
+    }
+
+    .youtube-link {
+      display: inline-flex;
+      min-height: 40px;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      margin-top: 8px;
+      padding: 9px 15px;
+      border: 1px solid #67658e;
+      border-radius: 999px;
+      color: #e6e3ff;
+      background: transparent;
+      font-size: 0.88rem;
+      font-weight: 650;
+      text-decoration: none;
+      transition: background 150ms ease, border-color 150ms ease;
+    }
+
+    .youtube-link:hover {
+      border-color: #9d9ade;
+      background: rgb(158 153 222 / 12%);
+    }
+
+    .youtube-link:focus-visible,
+    .random-button:focus-visible,
+    .song-button:focus-visible,
+    .back-link:focus-visible {
+      outline: 3px solid #c1bdff;
+      outline-offset: 3px;
+    }
+
+    .list-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .list-heading .eyebrow {
+      margin-bottom: 6px;
+    }
+
+    .list-heading-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .playback-buttons {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .song-count {
+      color: #9294a3;
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+
+    .random-button {
+      display: inline-flex;
+      min-height: 38px;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border: 1px solid #67658e;
+      border-radius: 999px;
+      color: #e6e3ff;
+      background: transparent;
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 650;
+      cursor: pointer;
+      transition: background 150ms ease, border-color 150ms ease;
+    }
+
+    .random-button:hover {
+      border-color: #9d9ade;
+      background: rgb(158 153 222 / 12%);
+    }
+
+    .player-status {
+      min-height: 1.5em;
+      margin: 12px 0 0;
+      color: #aeb0bd;
+      font-size: 0.84rem;
+      line-height: 1.6;
+    }
+
+    .list-card {
+      padding: 26px 28px;
     }
 
     .eyebrow.list-eyebrow {
@@ -99,13 +239,69 @@
       font-weight: 650;
     }
 
-    .empty-state {
-      margin: 20px 0 0;
-      padding: 24px;
-      border: 1px dashed rgb(255 255 255 / 16%);
+    .song-list {
+      display: grid;
+      gap: 8px;
+      margin: 18px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .song-button {
+      display: grid;
+      width: 100%;
+      grid-template-columns: 72px minmax(0, 1fr) 24px;
+      align-items: center;
+      gap: 16px;
+      padding: 12px;
+      border: 1px solid transparent;
       border-radius: 12px;
+      color: inherit;
+      background: transparent;
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 150ms ease, background 150ms ease;
+    }
+
+    .song-button:hover,
+    .song-button[aria-current="true"] {
+      border-color: rgb(169 164 232 / 25%);
+      background: rgb(169 164 232 / 9%);
+    }
+
+    .song-art {
+      display: block;
+      width: 72px;
+      aspect-ratio: 16 / 9;
+      border-radius: 8px;
+      background: #292d3b;
+      object-fit: cover;
+    }
+
+    .song-info {
+      min-width: 0;
+    }
+
+    .song-title,
+    .song-detail {
+      display: block;
+      overflow-wrap: anywhere;
+    }
+
+    .song-title {
+      font-weight: 650;
+    }
+
+    .song-detail {
+      margin-top: 4px;
       color: #aeb0bd;
-      line-height: 1.7;
+      font-size: 0.88rem;
+    }
+
+    .song-action {
+      color: #aaa6e4;
+      font-size: 1.1rem;
       text-align: center;
     }
 
@@ -114,8 +310,44 @@
         padding: 20px 12px 36px;
       }
 
+      .player-card {
+        padding: 20px;
+      }
+
+      .player-content {
+        padding-top: 18px;
+      }
+
       .list-card {
         padding: 22px 18px;
+      }
+
+      .list-heading-actions {
+        align-items: end;
+        flex-direction: column-reverse;
+        gap: 8px;
+      }
+
+      .song-button {
+        grid-template-columns: 56px minmax(0, 1fr) 20px;
+        gap: 12px;
+        padding: 10px 6px;
+      }
+
+      .song-art {
+        width: 56px;
+      }
+    }
+    @media (max-width: 620px) {
+      .list-heading {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .list-heading-actions {
+        align-items: flex-start;
+        flex-direction: column-reverse;
+        gap: 8px;
       }
     }
   </style>
@@ -127,11 +359,247 @@
     <h1>Remix</h1>
     <p class="intro">お気に入りのリミックス曲を集めました。</p>
 
+    <section class="player-card" aria-label="音楽プレイヤー">
+      <div class="video-frame">
+        <iframe id="video-player" src="https://www.youtube-nocookie.com/embed/8zyqQsmjgMs" title="Ghosts - Jacob Tillberg - Nightcore" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+      <div class="player-content">
+        <p class="now-playing-label">NOW SELECTED</p>
+        <h2 class="track-title" id="player-title">Ghosts</h2>
+        <p class="track-detail">アーティスト: <span id="player-artist">Jacob Tillberg</span></p>
+        <p class="track-detail">リミックス: <span id="player-remix">Nightcore</span></p>
+        <a class="youtube-link" id="youtube-link" href="https://youtu.be/8zyqQsmjgMs" target="_blank" rel="noopener noreferrer">YouTubeで開く ↗</a>
+        <p class="player-status" id="player-status" role="status" aria-live="polite">曲が終わると、一覧順に次の曲を再生します。</p>
+      </div>
+    </section>
+
     <section class="list-card" aria-labelledby="song-list-title">
-      <p class="eyebrow list-eyebrow">YOUR COLLECTION</p>
-      <h2 id="song-list-title">曲一覧</h2>
-      <p class="empty-state">曲はまだ登録されていません。</p>
+      <div class="list-heading">
+        <div>
+          <p class="eyebrow list-eyebrow">YOUR COLLECTION</p>
+          <h2 id="song-list-title">曲一覧</h2>
+        </div>
+        <div class="list-heading-actions">
+          <span class="song-count">7 TRACKS</span>
+          <div class="playback-buttons">
+            <button class="random-button" id="random-play" type="button">
+              <span aria-hidden="true">⤨</span> ランダム再生
+            </button>
+            <button class="random-button" id="sequential-play" type="button">
+              <span aria-hidden="true">▶</span> 順番再生
+            </button>
+          </div>
+        </div>
+      </div>
+      <ul class="song-list">
+        <li>
+          <button class="song-button" type="button" data-track="0" aria-current="true">
+            <img class="song-art" src="https://img.youtube.com/vi/8zyqQsmjgMs/hqdefault.jpg" alt="" loading="lazy">
+            <span class="song-info">
+              <span class="song-title">Ghosts</span>
+              <span class="song-detail">アーティスト: Jacob Tillberg</span>
+              <span class="song-detail">リミックス: Nightcore</span>
+            </span>
+            <span class="song-action" aria-hidden="true">▶</span>
+          </button>
+        </li>
+        <li>
+          <button class="song-button" type="button" data-track="1" aria-current="false">
+            <img class="song-art" src="https://img.youtube.com/vi/K4rX1pqBnik/hqdefault.jpg" alt="" loading="lazy">
+            <span class="song-info">
+              <span class="song-title">Nevada</span>
+              <span class="song-detail">アーティスト: Vicetone</span>
+              <span class="song-detail">リミックス: SpeedUp(Nightcore)</span>
+            </span>
+            <span class="song-action" aria-hidden="true">▶</span>
+          </button>
+        </li>
+        <li>
+          <button class="song-button" type="button" data-track="2" aria-current="false">
+            <img class="song-art" src="https://img.youtube.com/vi/vZif_tOBo8E/hqdefault.jpg" alt="" loading="lazy">
+            <span class="song-info">
+              <span class="song-title">第n次元</span>
+              <span class="song-detail">アーティスト: サツキ(いのうつはSA Remix)</span>
+              <span class="song-detail">リミックス: ごめんなさいRemix</span>
+            </span>
+            <span class="song-action" aria-hidden="true">▶</span>
+          </button>
+        </li>
+        <li>
+          <button class="song-button" type="button" data-track="3" aria-current="false">
+            <img class="song-art" src="https://img.youtube.com/vi/kJd3vN9V51k/hqdefault.jpg" alt="" loading="lazy">
+            <span class="song-info">
+              <span class="song-title">Live Faster Die Younger</span>
+              <span class="song-detail">アーティスト: anubasu-anubasu(Dustvoxx Remix)</span>
+              <span class="song-detail">リミックス: April Fool Remix</span>
+            </span>
+            <span class="song-action" aria-hidden="true">▶</span>
+          </button>
+        </li>
+        <li>
+          <button class="song-button" type="button" data-track="4" aria-current="false">
+            <img class="song-art" src="https://img.youtube.com/vi/IX3HB7JYB1E/hqdefault.jpg" alt="" loading="lazy">
+            <span class="song-info">
+              <span class="song-title">Heartbeatbox</span>
+              <span class="song-detail">アーティスト: TAKU INOUE / SARUKANI / 春野</span>
+              <span class="song-detail">リミックス: Hylen Remix</span>
+            </span>
+            <span class="song-action" aria-hidden="true">▶</span>
+          </button>
+        </li>
+        <li>
+          <button class="song-button" type="button" data-track="5" aria-current="false">
+            <img class="song-art" src="https://img.youtube.com/vi/zP_QOjij-g8/hqdefault.jpg" alt="" loading="lazy">
+            <span class="song-info">
+              <span class="song-title">鬼ごっこ</span>
+              <span class="song-detail">アーティスト: 春野</span>
+              <span class="song-detail">リミックス: ariol Remix</span>
+            </span>
+            <span class="song-action" aria-hidden="true">▶</span>
+          </button>
+        </li>
+        <li>
+          <button class="song-button" type="button" data-track="6" aria-current="false">
+            <img class="song-art" src="https://img.youtube.com/vi/9FbOvkHlgwA/hqdefault.jpg" alt="" loading="lazy">
+            <span class="song-info">
+              <span class="song-title">Broadcast</span>
+              <span class="song-detail">アーティスト: 春野</span>
+              <span class="song-detail">リミックス: Mossari &amp; Radianth Remix</span>
+            </span>
+            <span class="song-action" aria-hidden="true">▶</span>
+          </button>
+        </li>
+      </ul>
     </section>
   </main>
+  <script>
+    const tracks = [
+      { title: "Ghosts", artist: "Jacob Tillberg", remix: "Nightcore", videoId: "8zyqQsmjgMs" },
+      { title: "Nevada", artist: "Vicetone", remix: "SpeedUp(Nightcore)", videoId: "K4rX1pqBnik" },
+      { title: "第n次元", artist: "サツキ(いのうつはSA Remix)", remix: "ごめんなさいRemix", videoId: "vZif_tOBo8E" },
+      { title: "Live Faster Die Younger", artist: "anubasu-anubasu(Dustvoxx Remix)", remix: "April Fool Remix", videoId: "kJd3vN9V51k" },
+      { title: "Heartbeatbox", artist: "TAKU INOUE / SARUKANI / 春野", remix: "Hylen Remix", videoId: "IX3HB7JYB1E" },
+      { title: "鬼ごっこ", artist: "春野", remix: "ariol Remix", videoId: "zP_QOjij-g8" },
+      { title: "Broadcast", artist: "春野", remix: "Mossari & Radianth Remix", videoId: "9FbOvkHlgwA" },
+    ];
+
+    const player = document.querySelector("#video-player");
+    const playerTitle = document.querySelector("#player-title");
+    const playerArtist = document.querySelector("#player-artist");
+    const playerRemix = document.querySelector("#player-remix");
+    const playerStatus = document.querySelector("#player-status");
+    const youtubeLink = document.querySelector("#youtube-link");
+    const songButtons = Array.from(document.querySelectorAll(".song-button"));
+    let youtubePlayer = null;
+    let youtubeReady = false;
+    let selectedTrackIndex = 0;
+    let shuffleMode = false;
+    let pendingTrackIndex = null;
+    let pendingAutoplay = false;
+
+    function embedUrl(index, autoplay = false) {
+      const params = new URLSearchParams({
+        enablejsapi: "1",
+        origin: window.location.origin,
+      });
+      if (autoplay) params.set("autoplay", "1");
+      return `https://www.youtube-nocookie.com/embed/${tracks[index].videoId}?${params}`;
+    }
+
+    function selectTrack(index, { autoplay = false, shuffle = false } = {}) {
+      const track = tracks[index];
+      selectedTrackIndex = index;
+      shuffleMode = shuffle;
+      songButtons.forEach((button, buttonIndex) => {
+        button.setAttribute("aria-current", String(buttonIndex === index));
+      });
+      playerTitle.textContent = track.title;
+      playerArtist.textContent = track.artist;
+      playerRemix.textContent = track.remix;
+      player.title = `${track.title} - ${track.artist} - ${track.remix}`;
+      youtubeLink.href = `https://youtu.be/${track.videoId}`;
+
+      if (youtubeReady) {
+        if (autoplay) {
+          youtubePlayer.loadVideoById(track.videoId);
+        } else {
+          youtubePlayer.cueVideoById(track.videoId);
+        }
+      } else {
+        pendingTrackIndex = index;
+        pendingAutoplay = autoplay;
+        player.src = embedUrl(index, autoplay);
+      }
+
+      playerStatus.textContent = shuffleMode
+        ? "ランダム再生中です。曲が終わると別の曲をランダムに再生します。"
+        : "曲が終わると、一覧順に次の曲を再生します。";
+    }
+
+    function selectRandomNextTrack() {
+      const currentVideoId = tracks[selectedTrackIndex].videoId;
+      const candidates = tracks
+        .map((track, index) => ({ track, index }))
+        .filter(({ track }) => track.videoId !== currentVideoId);
+      const nextTrack = candidates[Math.floor(Math.random() * candidates.length)];
+      selectTrack(nextTrack.index, { autoplay: true, shuffle: true });
+    }
+
+    songButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        selectTrack(Number(button.dataset.track));
+      });
+    });
+
+    document.querySelector("#random-play").addEventListener("click", () => {
+      const randomIndex = Math.floor(Math.random() * tracks.length);
+      selectTrack(randomIndex, { autoplay: true, shuffle: true });
+    });
+
+    document.querySelector("#sequential-play").addEventListener("click", () => {
+      selectTrack(selectedTrackIndex, { autoplay: true });
+    });
+
+    player.src = embedUrl(selectedTrackIndex);
+    window.onYouTubeIframeAPIReady = () => {
+      youtubePlayer = new YT.Player("video-player", {
+        events: {
+          onReady: () => {
+            youtubeReady = true;
+            if (pendingTrackIndex === null) return;
+            const index = pendingTrackIndex;
+            const autoplay = pendingAutoplay;
+            pendingTrackIndex = null;
+            pendingAutoplay = false;
+            if (autoplay) {
+              youtubePlayer.loadVideoById(tracks[index].videoId);
+            } else {
+              youtubePlayer.cueVideoById(tracks[index].videoId);
+            }
+          },
+          onStateChange: (event) => {
+            if (event.data !== YT.PlayerState.ENDED) return;
+            if (shuffleMode) {
+              selectRandomNextTrack();
+              return;
+            }
+            const nextIndex = (selectedTrackIndex + 1) % tracks.length;
+            selectTrack(nextIndex, { autoplay: true });
+          },
+          onError: () => {
+            playerStatus.textContent = "この動画は埋め込み再生できません。YouTubeで開いてください。";
+          },
+        },
+      });
+    };
+
+    const youtubeApiScript = document.createElement("script");
+    youtubeApiScript.src = "https://www.youtube.com/iframe_api";
+    youtubeApiScript.async = true;
+    youtubeApiScript.onerror = () => {
+      playerStatus.textContent = "YouTubeの自動切り替えを読み込めませんでした。";
+    };
+    document.head.append(youtubeApiScript);
+  </script>
 </body>
 </html>

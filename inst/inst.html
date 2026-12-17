@@ -203,6 +203,12 @@
       gap: 12px;
     }
 
+    .playback-buttons {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
     .song-count {
       color: #9294a3;
       font-size: 0.85rem;
@@ -322,6 +328,18 @@
         transition-duration: 0.01ms !important;
       }
     }
+    @media (max-width: 620px) {
+      .list-heading {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .list-heading-actions {
+        align-items: flex-start;
+        flex-direction: column-reverse;
+        gap: 8px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -351,10 +369,15 @@
           <h2 id="song-list-title">曲一覧</h2>
         </div>
         <div class="list-heading-actions">
-          <span class="song-count">5 TRACKS</span>
-          <button class="random-button" id="random-play" type="button">
-            <span aria-hidden="true">⤨</span> ランダム再生
-          </button>
+          <span class="song-count">29 TRACKS</span>
+          <div class="playback-buttons">
+            <button class="random-button" id="random-play" type="button">
+              <span aria-hidden="true">⤨</span> ランダム再生
+            </button>
+            <button class="random-button" id="sequential-play" type="button">
+              <span aria-hidden="true">▶</span> 順番再生
+            </button>
+          </div>
         </div>
       </div>
       <div class="song-list" id="song-list" aria-label="曲一覧">
@@ -403,6 +426,222 @@
           </span>
           <span class="song-action" aria-hidden="true">▶</span>
         </button>
+        <button class="song-button" type="button" data-track="5">
+          <span class="song-number">06</span>
+          <img class="song-art" src="https://img.youtube.com/vi/RdP3GMXfnNs/hqdefault.jpg" alt="" loading="lazy">
+          <span class="song-info">
+            <span class="song-name">Customized Justice</span>
+            <span class="song-artist">Kobaryo</span>
+          </span>
+          <span class="song-action" aria-hidden="true">▶</span>
+        </button>
+        <button class="song-button" type="button" data-track="6">
+          <span class="song-number">07</span>
+          <img class="song-art" src="https://img.youtube.com/vi/v5SshJGopoc/hqdefault.jpg" alt="" loading="lazy">
+          <span class="song-info">
+            <span class="song-name">Parallax</span>
+            <span class="song-artist">xi vs ak+q (lowiro)</span>
+          </span>
+          <span class="song-action" aria-hidden="true">▶</span>
+        </button>
+        <button class="song-button" type="button" data-track="7">
+          <span class="song-number">08</span>
+          <img class="song-art" src="https://img.youtube.com/vi/dRf-jXeUq5E/hqdefault.jpg" alt="" loading="lazy">
+          <span class="song-info">
+            <span class="song-name">Live Fast Die Young</span>
+            <span class="song-artist">anubasu-anubasu</span>
+          </span>
+          <span class="song-action" aria-hidden="true">▶</span>
+        </button>
+        <button class="song-button" type="button" data-track="8">
+          <span class="song-number">09</span>
+          <img class="song-art" src="https://img.youtube.com/vi/9LXJnT9LQSU/hqdefault.jpg" alt="" loading="lazy">
+          <span class="song-info">
+            <span class="song-name">Exoplanetary Mirage</span>
+            <span class="song-artist">Camellia</span>
+          </span>
+          <span class="song-action" aria-hidden="true">▶</span>
+        </button>
+        <button class="song-button" type="button" data-track="9">
+          <span class="song-number">10</span>
+          <img class="song-art" src="https://img.youtube.com/vi/JcAIhw5zLV0/hqdefault.jpg" alt="" loading="lazy">
+          <span class="song-info">
+            <span class="song-name">Message</span>
+            <span class="song-artist">くるぶっこちゃん（Kurubukko）</span>
+          </span>
+          <span class="song-action" aria-hidden="true">▶</span>
+        </button>
+        <button class="song-button" type="button" data-track="10">
+          <span class="song-number">11</span>
+          <img class="song-art" src="https://img.youtube.com/vi/bxyKPGrBqvk/hqdefault.jpg" alt="" loading="lazy">
+          <span class="song-info">
+            <span class="song-name">Desultory Signals</span>
+            <span class="song-artist">technoplanet</span>
+          </span>
+          <span class="song-action" aria-hidden="true">▶</span>
+        </button>
+        <button class="song-button" type="button" data-track="11">
+          <span class="song-number">12</span>
+          <img class="song-art" src="https://img.youtube.com/vi/bMU3CMBtKqM/hqdefault.jpg" alt="" loading="lazy">
+          <span class="song-info">
+            <span class="song-name">NO x</span>
+            <span class="song-artist">Juggernaut.</span>
+          </span>
+          <span class="song-action" aria-hidden="true">▶</span>
+        </button>
+        <button class="song-button" type="button" data-track="12">
+          <span class="song-number">13</span>
+          <img class="song-art" src="https://img.youtube.com/vi/ABfTxFshBbE/hqdefault.jpg" alt="" loading="lazy">
+          <span class="song-info">
+            <span class="song-name">Lilly</span>
+            <span class="song-artist">Juggernaut.</span>
+          </span>
+          <span class="song-action" aria-hidden="true">▶</span>
+        </button>
+        <button class="song-button" type="button" data-track="13">
+          <span class="song-number">14</span>
+          <img class="song-art" src="https://img.youtube.com/vi/4iQWkhUmdPE/hqdefault.jpg" alt="" loading="lazy">
+          <span class="song-info">
+            <span class="song-name">DEINOS PHAINEIN</span>
+            <span class="song-artist">Blacklolita vs Juggernaut.</span>
+          </span>
+          <span class="song-action" aria-hidden="true">▶</span>
+        </button>
+        <button class="song-button" type="button" data-track="14">
+          <span class="song-number">15</span>
+          <img class="song-art" src="https://img.youtube.com/vi/eXbzbstU9go/hqdefault.jpg" alt="" loading="lazy">
+          <span class="song-info">
+            <span class="song-name">Schra Go (Uchina Time)</span>
+            <span class="song-artist">REMO-CON</span>
+          </span>
+          <span class="song-action" aria-hidden="true">▶</span>
+        </button>
+        <button class="song-button" type="button" data-track="15">
+          <span class="song-number">16</span>
+          <img class="song-art" src="https://img.youtube.com/vi/j-pgkhg85QE/hqdefault.jpg" alt="" loading="lazy">
+          <span class="song-info">
+            <span class="song-name">9-1</span>
+            <span class="song-artist">めめめ</span>
+          </span>
+          <span class="song-action" aria-hidden="true">▶</span>
+        </button>
+        <button class="song-button" type="button" data-track="16">
+          <span class="song-number">17</span>
+          <img class="song-art" src="https://img.youtube.com/vi/fX5FyCE_4As/hqdefault.jpg" alt="" loading="lazy">
+          <span class="song-info">
+            <span class="song-name">Non-Melodic Ragez (2024 Re-Raged)</span>
+            <span class="song-artist">Normal1zer</span>
+          </span>
+          <span class="song-action" aria-hidden="true">▶</span>
+        </button>
+        <button class="song-button" type="button" data-track="17">
+          <span class="song-number">18</span>
+          <img class="song-art" src="https://img.youtube.com/vi/eM9A8ixRDlQ/hqdefault.jpg" alt="" loading="lazy">
+          <span class="song-info">
+            <span class="song-name">邪剣・ガルドヴァザーク</span>
+            <span class="song-artist">DJ Myosuke</span>
+          </span>
+          <span class="song-action" aria-hidden="true">▶</span>
+        </button>
+        <button class="song-button" type="button" data-track="18">
+          <span class="song-number">19</span>
+          <img class="song-art" src="https://img.youtube.com/vi/tEVhMUYSw3g/hqdefault.jpg" alt="" loading="lazy">
+          <span class="song-info">
+            <span class="song-name">Cider P@rty</span>
+            <span class="song-artist">Ryo Fukuda</span>
+          </span>
+          <span class="song-action" aria-hidden="true">▶</span>
+        </button>
+        <button class="song-button" type="button" data-track="19">
+          <span class="song-number">20</span>
+          <img class="song-art" src="https://img.youtube.com/vi/CmQCMDR4yMo/hqdefault.jpg" alt="" loading="lazy">
+          <span class="song-info">
+            <span class="song-name">Get U ♭ack</span>
+            <span class="song-artist">Ryo Fukuda</span>
+          </span>
+          <span class="song-action" aria-hidden="true">▶</span>
+        </button>
+        <button class="song-button" type="button" data-track="20">
+          <span class="song-number">21</span>
+          <img class="song-art" src="https://img.youtube.com/vi/fnpyyJHGL7k/hqdefault.jpg" alt="" loading="lazy">
+          <span class="song-info">
+            <span class="song-name">Blur ℃ircuit</span>
+            <span class="song-artist">Ryo Fukuda</span>
+          </span>
+          <span class="song-action" aria-hidden="true">▶</span>
+        </button>
+        <button class="song-button" type="button" data-track="21">
+          <span class="song-number">22</span>
+          <img class="song-art" src="https://img.youtube.com/vi/HcDr9Mppw_I/hqdefault.jpg" alt="" loading="lazy">
+          <span class="song-info">
+            <span class="song-name">VIIIbit Explorer</span>
+            <span class="song-artist">Lime</span>
+          </span>
+          <span class="song-action" aria-hidden="true">▶</span>
+        </button>
+        <button class="song-button" type="button" data-track="22">
+          <span class="song-number">23</span>
+          <img class="song-art" src="https://img.youtube.com/vi/EsOU0V2kpUI/hqdefault.jpg" alt="" loading="lazy">
+          <span class="song-info">
+            <span class="song-name">彁</span>
+            <span class="song-artist">LeaF</span>
+          </span>
+          <span class="song-action" aria-hidden="true">▶</span>
+        </button>
+        <button class="song-button" type="button" data-track="23">
+          <span class="song-number">24</span>
+          <img class="song-art" src="https://img.youtube.com/vi/DUN_tN0xYHY/hqdefault.jpg" alt="" loading="lazy">
+          <span class="song-info">
+            <span class="song-name">Daydream</span>
+            <span class="song-artist">RiraN</span>
+          </span>
+          <span class="song-action" aria-hidden="true">▶</span>
+        </button>
+        <button class="song-button" type="button" data-track="24">
+          <span class="song-number">25</span>
+          <img class="song-art" src="https://img.youtube.com/vi/FcYlbL49b0s/hqdefault.jpg" alt="" loading="lazy">
+          <span class="song-info">
+            <span class="song-name">Third Time UNLucky (UNCut Edition)</span>
+            <span class="song-artist">t+pazolite</span>
+          </span>
+          <span class="song-action" aria-hidden="true">▶</span>
+        </button>
+        <button class="song-button" type="button" data-track="25">
+          <span class="song-number">26</span>
+          <img class="song-art" src="https://img.youtube.com/vi/LJEqM7pvClA/hqdefault.jpg" alt="" loading="lazy">
+          <span class="song-info">
+            <span class="song-name">ALTER EGO</span>
+            <span class="song-artist">Yuta Imai vs Qlarabelle</span>
+          </span>
+          <span class="song-action" aria-hidden="true">▶</span>
+        </button>
+        <button class="song-button" type="button" data-track="26">
+          <span class="song-number">27</span>
+          <img class="song-art" src="https://img.youtube.com/vi/QOZ0RYUGINw/hqdefault.jpg" alt="" loading="lazy">
+          <span class="song-info">
+            <span class="song-name">Acid God</span>
+            <span class="song-artist">Yuta Imai</span>
+          </span>
+          <span class="song-action" aria-hidden="true">▶</span>
+        </button>
+        <button class="song-button" type="button" data-track="27">
+          <span class="song-number">28</span>
+          <img class="song-art" src="https://img.youtube.com/vi/gYKcj3NEgiw/hqdefault.jpg" alt="" loading="lazy">
+          <span class="song-info">
+            <span class="song-name">ZEUS feat. 初音ミク</span>
+            <span class="song-artist">DÉ DÉ MOUSE &amp; KAJI</span>
+          </span>
+          <span class="song-action" aria-hidden="true">▶</span>
+        </button>
+        <button class="song-button" type="button" data-track="28">
+          <span class="song-number">29</span>
+          <img class="song-art" src="https://img.youtube.com/vi/Aaf7N_wfUMM/hqdefault.jpg" alt="" loading="lazy">
+          <span class="song-info">
+            <span class="song-name">sølips</span>
+            <span class="song-artist">rintaro soma</span>
+          </span>
+          <span class="song-action" aria-hidden="true">▶</span>
+        </button>
       </div>
     </section>
   </main>
@@ -414,6 +653,30 @@
       { title: "petrichor", artist: "void mournfinale", videoId: "S1g0_8b3Tgs" },
       { title: "Never Say Goodbye", artist: "黒魔", videoId: "ShzUkJNJqp4" },
       { title: "夢の降る日に", artist: "seatrus", videoId: "vl0kurvWIm0" },
+      { title: "Customized Justice", artist: "Kobaryo", videoId: "RdP3GMXfnNs" },
+      { title: "Parallax", artist: "xi vs ak+q (lowiro)", videoId: "v5SshJGopoc" },
+      { title: "Live Fast Die Young", artist: "anubasu-anubasu", videoId: "dRf-jXeUq5E" },
+      { title: "Exoplanetary Mirage", artist: "Camellia", videoId: "9LXJnT9LQSU" },
+      { title: "Message", artist: "くるぶっこちゃん（Kurubukko）", videoId: "JcAIhw5zLV0" },
+      { title: "Desultory Signals", artist: "technoplanet", videoId: "bxyKPGrBqvk" },
+      { title: "NO x", artist: "Juggernaut.", videoId: "bMU3CMBtKqM" },
+      { title: "Lilly", artist: "Juggernaut.", videoId: "ABfTxFshBbE" },
+      { title: "DEINOS PHAINEIN", artist: "Blacklolita vs Juggernaut.", videoId: "4iQWkhUmdPE" },
+      { title: "Schra Go (Uchina Time)", artist: "REMO-CON", videoId: "eXbzbstU9go" },
+      { title: "9-1", artist: "めめめ", videoId: "j-pgkhg85QE" },
+      { title: "Non-Melodic Ragez (2024 Re-Raged)", artist: "Normal1zer", videoId: "fX5FyCE_4As" },
+      { title: "邪剣・ガルドヴァザーク", artist: "DJ Myosuke", videoId: "eM9A8ixRDlQ" },
+      { title: "Cider P@rty", artist: "Ryo Fukuda", videoId: "tEVhMUYSw3g" },
+      { title: "Get U ♭ack", artist: "Ryo Fukuda", videoId: "CmQCMDR4yMo" },
+      { title: "Blur ℃ircuit", artist: "Ryo Fukuda", videoId: "fnpyyJHGL7k" },
+      { title: "VIIIbit Explorer", artist: "Lime", videoId: "HcDr9Mppw_I" },
+      { title: "彁", artist: "LeaF", videoId: "EsOU0V2kpUI" },
+      { title: "Daydream", artist: "RiraN", videoId: "DUN_tN0xYHY" },
+      { title: "Third Time UNLucky (UNCut Edition)", artist: "t+pazolite", videoId: "FcYlbL49b0s" },
+      { title: "ALTER EGO", artist: "Yuta Imai vs Qlarabelle", videoId: "LJEqM7pvClA" },
+      { title: "Acid God", artist: "Yuta Imai", videoId: "QOZ0RYUGINw" },
+      { title: "ZEUS feat. 初音ミク", artist: "DÉ DÉ MOUSE & KAJI", videoId: "gYKcj3NEgiw" },
+      { title: "sølips", artist: "rintaro soma", videoId: "Aaf7N_wfUMM" },
     ];
 
     const player = document.querySelector("#video-player");
@@ -467,6 +730,15 @@
         : "曲が終わると、次の動画を再生します。";
     }
 
+    function selectRandomNextTrack() {
+      const currentVideoId = tracks[selectedTrackIndex].videoId;
+      const candidates = tracks
+        .map((track, index) => ({ track, index }))
+        .filter(({ track }) => track.videoId !== currentVideoId);
+      const nextTrack = candidates[Math.floor(Math.random() * candidates.length)];
+      selectTrack(nextTrack.index, { autoplay: true, shuffle: true });
+    }
+
     songButtons.forEach((button) => {
       button.addEventListener("click", () => {
         selectTrack(Number(button.dataset.track));
@@ -475,6 +747,10 @@
 
     document.querySelector("#random-play").addEventListener("click", () => {
       selectTrack(Math.floor(Math.random() * tracks.length), { autoplay: true, shuffle: true });
+    });
+
+    document.querySelector("#sequential-play").addEventListener("click", () => {
+      selectTrack(selectedTrackIndex, { autoplay: true });
     });
 
     player.src = embedUrl(selectedTrackIndex);
@@ -496,10 +772,11 @@
           },
           onStateChange: (event) => {
             if (event.data !== YT.PlayerState.ENDED) return;
-            selectTrack((selectedTrackIndex + 1) % tracks.length, {
-              autoplay: true,
-              shuffle: shuffleMode,
-            });
+            if (shuffleMode) {
+              selectRandomNextTrack();
+              return;
+            }
+            selectTrack((selectedTrackIndex + 1) % tracks.length, { autoplay: true });
           },
           onError: () => {
             playerStatus.textContent = "この動画は埋め込み再生できません。YouTubeで開いてください。";
